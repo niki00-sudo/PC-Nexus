@@ -9,7 +9,7 @@
     git init -b main
     git add .
     git status
-    git commit -m "Initial PC Nexus v0.1.0 preview"
+    git commit -m "Initial PC Nexus v0.2.0 preview"
     git remote add origin https://github.com/YOUR-USERNAME/pc-nexus.git
     git push -u origin main
 
@@ -18,9 +18,9 @@ If Git asks for an author identity, configure it using your real preferred name 
 After the first push:
 - Check the Actions tab and resolve Windows CI failures before labeling a release stable.
 - Confirm the repository is actually public.
-- Test the live inventory on your own Windows PC; only the demo and parsing tests have been validated in the restricted development environment.
+- Test the live inventory on your own Windows PC; the CLI and GUI demo/model tests have been validated, but live GUI hardware and Windows PowerShell 5.1 still require testing.
 - Add relevant topics (windows, gaming, diagnostics, powershell, frametime).
-- Create a v0.1.0 preview release after testing; describe known limitations.
+- Create a v0.2.0 preview release after testing; describe known limitations.
 - Use genuine tester feedback to prioritize fixes; maintain the project responsibly.
 
 The OpenAI Codex for Open Source program selects eligible maintainers. Creating a repository alone does not guarantee selection; submit accurate information about your involvement and real project adoption.

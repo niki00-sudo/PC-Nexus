@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.0 — Desktop preview
+
+- Native WPF dashboard with overview, hardware, shader caches and offline frame-time tabs.
+- Background scan and CSV import with cancellation, local report export, and synthetic demo.
+- Frame interval statistics and volume usage indicators.
+- GUI model assertions and an asynchronous demo smoke test; the CLI remains available.
+- No live GPU telemetry, administrator actions or automatic optimization.
+
 ## v0.1.0 — Initial preview
 
 - Read-only Windows hardware and fixed-volume snapshots.

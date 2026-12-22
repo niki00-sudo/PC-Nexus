@@ -9,9 +9,20 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run tests (Windows PowerShell)
+      - name: Run CLI and GUI model tests (Windows PowerShell)
         shell: powershell
-        run: .\tests\run-tests.ps1
-      - name: Run tests (PowerShell 7)
+        run: |
+          .\tests\run-tests.ps1
+          .\tests\gui-tests.ps1
+      - name: Run CLI and GUI model tests (PowerShell 7)
         shell: pwsh
-        run: .\tests\run-tests.ps1
+        run: |
+          .\tests\run-tests.ps1
+          .\tests\gui-tests.ps1
+      - name: Load and smoke test desktop XAML (PowerShell 7 STA)
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -STA -File .\pc-nexus-gui.ps1 -ValidateUi
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pwsh -NoProfile -STA -File .\pc-nexus-gui.ps1 -SmokeTest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

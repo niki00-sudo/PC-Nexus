@@ -48,7 +48,7 @@ try {
     & (Join-Path $root 'pc-nexus.ps1') -Demo -FrameCsv (Join-Path $root 'examples\synthetic-frames.csv') -ReportPath $report
     $r=Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
     Assert-Equal $r.demo $true 'Demo flag'
-    Assert-Equal $r.version '0.1.0' 'Report version'
+    Assert-Equal $r.version '0.2.0' 'Report version'
     Assert-Equal ($r.findings.Count -ge 2) $true 'Findings'
     Assert-Throws { & (Join-Path $root 'pc-nexus.ps1') -Demo -ReportPath $report } 'No overwrite'
 } finally {

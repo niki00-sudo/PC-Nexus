@@ -38,11 +38,11 @@ $frame = $null
 if ($FrameCsv) { $frame = Import-NexusFrameCsv -Path $FrameCsv -Application $Application }
 $findings = @(Get-NexusFindings -Hardware $hardware -Caches $caches -FrameAnalysis $frame)
 $report = [pscustomobject][ordered]@{
-    schemaVersion=1; version='0.1.0'; collectedUtc=[datetime]::UtcNow.ToString('o'); demo=[bool]$Demo
+    schemaVersion=1; version='0.2.0'; collectedUtc=[datetime]::UtcNow.ToString('o'); demo=[bool]$Demo
     hardware=$hardware; caches=$caches; frameAnalysis=$frame; findings=$findings
 }
 Write-Host ''
-Write-Host 'PC NEXUS v0.1.0  |  Read-only gaming diagnostics' -ForegroundColor Cyan
+Write-Host 'PC NEXUS v0.2.0  |  Read-only gaming diagnostics' -ForegroundColor Cyan
 if ($Demo) { Write-Host 'DEMO - synthetic hardware data, not a real PC.' -ForegroundColor Yellow }
 if ($hardware.os) { Write-Host "$($hardware.os.name) | build $($hardware.os.build)" }
 if ($hardware.board) { Write-Host "Motherboard: $($hardware.board.manufacturer) $($hardware.board.model)" }
