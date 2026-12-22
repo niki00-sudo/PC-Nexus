@@ -1,0 +1,5 @@
+*.json
+!examples/*.json
+*.log
+capture*.csv
+*.zip

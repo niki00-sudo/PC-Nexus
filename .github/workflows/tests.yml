@@ -1,0 +1,17 @@
+name: Windows tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests (Windows PowerShell)
+        shell: powershell
+        run: .\tests\run-tests.ps1
+      - name: Run tests (PowerShell 7)
+        shell: pwsh
+        run: .\tests\run-tests.ps1
